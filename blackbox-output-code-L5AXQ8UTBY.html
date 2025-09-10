@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confirmação de Almoço</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .form-section {
+            transition: all 0.3s ease;
+        }
+        .form-section.hidden {
+            display: none;
+        }
+        .checkbox-option {
+            transition: all 0.2s ease;
+        }
+        .checkbox-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .confirmation-badge {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 to-amber-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-rose-700 mb-4">
+                <i class="fas fa-utensils mr-3"></i>
+                Convite para Almoço
+            </h1>
+            <p class="text-lg text-gray-600 mb-6">
+                Confirme sua presença e escolha suas preferências para nosso almoço especial!
+            </p>
+            <div class="w-24 h-1 bg-rose-300 mx-auto"></div>
+        </header>
+
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8">
+            <div class="mb-8">
+                <label class="block text-lg font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-user text-rose-600 mr-2"></i>
+                    Seu Nome
+                </label>
+                <input 
+                    type="text" 
+                    id="guestName" 
+                    placeholder="Digite seu nome completo"
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-rose-400 focus:ring-2 focus:ring-rose-100 transition-all duration-200"
+                />
+                <!-- Mensagem de erro/sucesso será inserida aqui -->
+            </div>
+
+            <div class="form-section mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-plate-utensils text-rose-600 mr-2"></i>
+                    Prato Principal
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-1 gap-3">
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="dish" value="Lasanha" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <div>
+                            <span class="font-medium text-gray-800">Lasanha</span>
+                            <p class="text-sm text-gray-600">Deliciosa lasanha caseira com queijo derretido</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-glass-cheers text-rose-600 mr-2"></i>
+                    Bebida
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="drink" value="Vinho branco" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Vinho branco</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="drink" value="Vinho rosé" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Vinho rosé</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="drink" value="Coca cola" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Coca cola</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="drink" value="Suco" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Suco</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-ice-cream text-rose-600 mr-2"></i>
+                    Sobremesa
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="dessert" value="Mousse de limão" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Mousse de limão</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="dessert" value="Sensação" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Sensação</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="dessert" value="Pudim" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Pudim</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="dessert" value="Salada de fruta" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Salada de fruta</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-coffee text-rose-600 mr-2"></i>
+                    Lanche da Tarde
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="snack" value="Café/Néscau" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Café/Néscau</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="snack" value="Bolo" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Bolo</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="snack" value="Pão de queijo" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Pão de queijo</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="snack" value="Biscoito" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Biscoito</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-gamepad text-rose-600 mr-2"></i>
+                    Depois do Almoço
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="activity" value="Jogar" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">Jogar</span>
+                    </label>
+                    <label class="checkbox-option flex items-center p-4 bg-rose-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-rose-300">
+                        <input type="radio" name="activity" value="Tirar um cochilo" class="mr-3 h-5 w-5 text-rose-600 focus:ring-rose-500" />
+                        <span class="font-medium text-gray-800">T ⬤
